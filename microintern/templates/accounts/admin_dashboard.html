@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Dashboard - MicroIntern{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="flex-between mb-4">
+        <h1 class="text-white">Admin Dashboard 🛡️</h1>
+        <a href="/admin/" class="btn btn-primary" target="_blank">Go to Django Admin Panel</a>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">{{ total_students }}</div>
+            <div class="stat-label">Total Students</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ total_companies }}</div>
+            <div class="stat-label">Companies</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ total_internships }}</div>
+            <div class="stat-label">Active Internships</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ total_applications }}</div>
+            <div class="stat-label">Applications</div>
+        </div>
+    </div>
+
+    <div class="grid grid-2">
+        <!-- Recent Companies -->
+        <div class="card">
+            <div class="flex-between mb-3">
+                <h3 class="card-title">New Companies</h3>
+                <a href="/admin/accounts/companyprofile/" class="btn btn-sm btn-secondary">Manage</a>
+            </div>
+            {% if recent_companies %}
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Company</th>
+                        <th>Domain</th>
+                        <th>Verified</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for company in recent_companies %}
+                    <tr>
+                        <td>{{ company.company_name }}</td>
+                        <td>{{ company.domain }}</td>
+                        <td>
+                            {% if company.verified %}
+                            <span class="badge badge-success">Verified</span>
+                            {% else %}
+                            <span class="badge badge-warning">Pending</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="text-gray">No companies registered yet.</p>
+            {% endif %}
+        </div>
+
+        <!-- Recent Students -->
+        <div class="card">
+            <div class="flex-between mb-3">
+                <h3 class="card-title">New Students</h3>
+                <a href="/admin/accounts/studentprofile/" class="btn btn-sm btn-secondary">Manage</a>
+            </div>
+            {% if recent_students %}
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Skills</th>
+                        <th>Rating</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in recent_students %}
+                    <tr>
+                        <td>{{ student.full_name }}</td>
+                        <td>{{ student.skills|length }} skills</td>
+                        <td>⭐ {{ student.rating }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="text-gray">No students registered yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Platform Activity -->
+    <div class="card mt-4">
+        <h3>Platform Overview</h3>
+        <p>You can manage all data, users, and content via the Django Admin Panel.</p>
+        <div class="grid grid-3 mt-3">
+            <a href="/admin/auth/user/" class="btn btn-outline" style="border-color: var(--primary);">Manage Users</a>
+            <a href="/admin/internships/internship/" class="btn btn-outline"
+                style="border-color: var(--secondary);">Manage Internships</a>
+            <a href="/admin/certificates/certificate/" class="btn btn-outline"
+                style="border-color: var(--success);">View Certificates</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

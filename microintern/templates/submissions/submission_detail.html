@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ submission.task.title }} - Submission{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 900px;">
+    <div class="card">
+        <h2>Submission Details</h2>
+
+        <div class="grid grid-2 mb-4">
+            <div>
+                <p><strong>Task:</strong> {{ submission.task.title }}</p>
+                <p><strong>Internship:</strong> {{ submission.task.internship.title }}</p>
+                <p><strong>Company:</strong> {{ submission.task.internship.company.company_name }}</p>
+            </div>
+            <div>
+                <p><strong>Student:</strong> {{ submission.student.full_name }}</p>
+                <p><strong>Submitted:</strong> {{ submission.submission_date|date:"M d, Y H:i" }}</p>
+                <p><strong>Status:</strong>
+                    <span
+                        class="badge badge-{% if submission.status == 'evaluated' %}success{% else %}warning{% endif %}">
+                        {{ submission.get_status_display }}
+                    </span>
+                </p>
+            </div>
+        </div>
+
+        <div class="mb-4" style="background: var(--light); padding: 1.5rem; border-radius: 0.5rem;">
+            <h3>Submission File</h3>
+            <a href="{{ submission.file.url }}" target="_blank" class="btn btn-primary">Download Submission</a>
+        </div>
+
+        {% if submission.status == 'evaluated' %}
+        <div class="mb-4" style="background: var(--success); color: white; padding: 1.5rem; border-radius: 0.5rem;">
+            <h3>Evaluation</h3>
+            <p><strong>Score:</strong>
+                {% if submission.score is not None %}
+                {{ submission.score }}/{{ submission.task.max_score }} ({{ submission.get_percentage }}%)
+                {% else %}
+                Pending Evaluation
+                {% endif %}
+            </p>
+            {% if submission.feedback %}
+            <p><strong>Feedback:</strong> {{ submission.feedback }}</p>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        {% if user.role == 'company' and submission.status != 'evaluated' %}
+        <a href="{% url 'evaluate_submission' submission.pk %}" class="btn btn-success">Evaluate Submission</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

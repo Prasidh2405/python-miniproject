@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Applicants - {{ internship.title }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <h2>Applicants for {{ internship.title }}</h2>
+            <p class="text-gray">{{ applications|length }} total applications</p>
+        </div>
+
+        {% if applications %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Match Score</th>
+                    <th>Skills</th>
+                    <th>Applied</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for application in applications %}
+                <tr>
+                    <td><strong>{{ application.student.full_name }}</strong></td>
+                    <td><span class="match-score">{{ application.match_score }}%</span></td>
+                    <td style="max-width: 200px;">
+                        {% for skill in application.student.skills|slice:":3" %}
+                        <span class="badge" style="font-size: 0.75rem;">{{ skill }}</span>
+                        {% endfor %}
+                    </td>
+                    <td>{{ application.applied_date|date:"M d, Y" }}</td>
+                    <td>
+                        <span
+                            class="badge badge-{% if application.status == 'accepted' %}success{% elif application.status == 'rejected' %}danger{% else %}warning{% endif %}">
+                            {{ application.get_status_display }}
+                        </span>
+                    </td>
+                    <td>
+                        {% if application.status == 'pending' %}
+                        <a href="{% url 'update_application_status' application.pk 'accepted' %}"
+                            class="btn btn-success btn-sm">Accept</a>
+                        <a href="{% url 'update_application_status' application.pk 'rejected' %}"
+                            class="btn btn-danger btn-sm">Reject</a>
+                        {% else %}
+                        <span class="text-gray">-</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p class="text-gray text-center">No applications yet</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

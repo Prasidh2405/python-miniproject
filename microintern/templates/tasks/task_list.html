@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Tasks - MicroIntern{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="text-white mb-4">Your Tasks</h1>
+
+    {% if tasks %}
+    <div class="grid grid-2">
+        {% for task in tasks %}
+        <div class="card card-modern">
+            <div class="card-header">
+                <h3 style="margin: 0;">{{ task.title }}</h3>
+                {% if task.is_overdue %}
+                <span class="badge badge-danger">Overdue</span>
+                {% else %}
+                <span class="badge badge-success">Active</span>
+                {% endif %}
+            </div>
+
+            <div class="card-body">
+                <p class="text-gray mb-3" style="font-weight: 600;">{{ task.internship.title }}</p>
+
+                <div class="info-row">
+                    <div class="info-item">
+                        <span class="info-label">Deadline</span>
+                        <span class="info-value" style="font-size: 0.9rem;">{{ task.deadline|date:"M d, Y H:i" }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Max Score</span>
+                        <span class="info-value" style="font-size: 0.9rem;">{{ task.max_score }}</span>
+                    </div>
+                </div>
+
+                <p class="mb-2" style="font-size: 0.95rem;">{{ task.description|truncatewords:20 }}</p>
+            </div>
+
+            <div class="card-footer" style="justify-content: flex-end;">
+                <a href="{% url 'task_detail' task.pk %}" class="btn btn-primary btn-sm">View Details</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card text-center">
+        <h3>No tasks assigned yet</h3>
+        <p class="text-gray">Tasks will appear here once you're accepted for an internship</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

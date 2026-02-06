@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Submissions - MicroIntern{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="text-white mb-4">
+        {% if user.role == 'student' %}Your Submissions{% else %}Student Submissions{% endif %}
+    </h1>
+
+    {% if submissions %}
+    <table class="table">
+        <thead>
+            <tr>
+                {% if user.role == 'company' %}<th>Student</th>{% endif %}
+                <th>Task</th>
+                <th>Internship</th>
+                <th>Submitted</th>
+                <th>Status</th>
+                <th>Score</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for submission in submissions %}
+            <tr>
+                {% if user.role == 'company' %}<td>{{ submission.student.full_name }}</td>{% endif %}
+                <td>{{ submission.task.title }}</td>
+                <td>{{ submission.task.internship.title }}</td>
+                <td>{{ submission.submission_date|date:"M d, Y" }}</td>
+                <td>
+                    <span
+                        class="badge badge-{% if submission.status == 'evaluated' %}success{% else %}warning{% endif %}">
+                        {{ submission.get_status_display }}
+                    </span>
+                </td>
+                <td>
+                    {% if submission.score is not None %}
+                    {{ submission.score }}/{{ submission.task.max_score }}
+                    <small class="text-muted">({{ submission.get_percentage }}%)</small>
+                    {% else %}
+                    -
+                    {% endif %}
+                </td>
+                <td>
+                    <a href="{% url 'submission_detail' submission.pk %}" class="btn btn-primary btn-sm">View</a>
+                    {% if user.role == 'company' and submission.status != 'evaluated' %}
+                    <a href="{% url 'evaluate_submission' submission.pk %}" class="btn btn-success btn-sm">Evaluate</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="card text-center">
+        <h3>No submissions yet</h3>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

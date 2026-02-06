@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ internship.title }} - MicroIntern{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="card card-modern">
+        <div class="flex-between mb-3">
+            <div>
+                <h1>{{ internship.title }}</h1>
+                <h3 class="text-gray">{{ internship.company.company_name }}</h3>
+            </div>
+            {% if match_score %}
+            <div>
+                <span class="match-score">{{ match_score }}% Match</span>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="grid grid-2 mb-4">
+            <div>
+                <p><strong>Duration:</strong> {{ internship.duration }}</p>
+                <p><strong>Posted:</strong> {{ internship.posted_date|date:"M d, Y" }}</p>
+                {% if internship.deadline %}
+                <p><strong>Deadline:</strong> {{ internship.deadline|date:"M d, Y" }}</p>
+                {% endif %}
+            </div>
+            <div>
+                <p><strong>Stipend:</strong>
+                    {% if internship.is_paid %}₹{{ internship.stipend }}{% else %}Unpaid{% endif %}
+                </p>
+                <p><strong>Max Applicants:</strong> {{ internship.max_applicants }}</p>
+                <p><strong>Current Applicants:</strong> {{ internship.get_applicant_count }}</p>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h3>Description</h3>
+            <p>{{ internship.description }}</p>
+        </div>
+
+        <div class="mb-4">
+            <h3>Required Skills</h3>
+            <div class="flex gap-1" style="flex-wrap: wrap;">
+                {% for skill in internship.required_skills %}
+                <span class="badge">{{ skill }}</span>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% if user.is_authenticated %}
+        {% if user.role == 'student' %}
+        {% if has_applied %}
+        <div class="alert" style="background: var(--success); color: white; padding: 1rem; border-radius: 0.5rem;">
+            ✓ You have already applied for this internship
+            {% if application.status == 'accepted' %}
+            <p class="mt-2"><strong>Status:</strong> Accepted! 🎉</p>
+            {% elif application.status == 'rejected' %}
+            <p class="mt-2"><strong>Status:</strong> Not selected</p>
+            {% else %}
+            <p class="mt-2"><strong>Status:</strong> Application pending review</p>
+            {% endif %}
+        </div>
+        {% else %}
+        <a href="{% url 'apply_internship' internship.pk %}" class="btn btn-primary btn-lg">Apply Now</a>
+        {% endif %}
+        {% elif user.role == 'company' and internship.company == user.company_profile %}
+        <div class="flex gap-3">
+            <a href="{% url 'edit_internship' internship.pk %}" class="btn btn-secondary">Edit Internship</a>
+            <a href="{% url 'view_applicants' internship.pk %}" class="btn btn-primary">View Applicants ({{
+                internship.get_applicant_count }})</a>
+            <a href="{% url 'create_task' internship.pk %}" class="btn btn-success">Add Task</a>
+        </div>
+        {% endif %}
+        {% else %}
+        <p>Please <a href="{% url 'login' %}">login</a> to apply for this internship.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ task.title }} - MicroIntern{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 900px;">
+    <div class="card card-modern">
+        <h1>{{ task.title }}</h1>
+        <p class="text-gray mb-4">{{ task.internship.title }} - {{ task.internship.company.company_name }}</p>
+
+        <div class="grid grid-2 mb-4">
+            <div>
+                <p><strong>Deadline:</strong> {{ task.deadline|date:"M d, Y H:i" }}</p>
+                <p><strong>Max Score:</strong> {{ task.max_score }}</p>
+            </div>
+            <div>
+                <p><strong>Status:</strong>
+                    {% if task.is_overdue %}
+                    <span class="badge badge-danger">Overdue</span>
+                    {% else %}
+                    <span class="badge badge-success">Active</span>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <h3>Description</h3>
+            <p>{{ task.description }}</p>
+        </div>
+
+        {% if submission %}
+        <div class="mb-4" style="background: var(--light); padding: 1.5rem; border-radius: 0.5rem;">
+            <h3>Your Submission</h3>
+            <p><strong>Submitted:</strong> {{ submission.submission_date|date:"M d, Y H:i" }}</p>
+            <p><strong>Status:</strong>
+                <span class="badge badge-{% if submission.status == 'evaluated' %}success{% else %}warning{% endif %}">
+                    {{ submission.get_status_display }}
+                </span>
+            </p>
+            {% if submission.score %}
+            <p><strong>Score:</strong> {{ submission.score }}/{{ task.max_score }} ({{ submission.get_percentage }}%)
+            </p>
+            {% endif %}
+            {% if submission.feedback %}
+            <p><strong>Feedback:</strong> {{ submission.feedback }}</p>
+            {% endif %}
+            <a href="{% url 'submission_detail' submission.pk %}" class="btn btn-primary btn-sm mt-2">View
+                Submission</a>
+        </div>
+        {% elif user.role == 'student' %}
+        <a href="{% url 'create_submission' task.pk %}" class="btn btn-primary">Submit Task</a>
+        {% endif %}
+
+        {% if user.role == 'company' %}
+        <div class="flex gap-2">
+            <a href="{% url 'edit_task' task.pk %}" class="btn btn-secondary">Edit Task</a>
+            <a href="{% url 'delete_task' task.pk %}" class="btn btn-danger">Delete Task</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

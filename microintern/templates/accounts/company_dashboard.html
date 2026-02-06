@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Company Dashboard - MicroIntern{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="flex-between mb-4">
+        <h1 class="text-white">{{ profile.company_name }} Dashboard</h1>
+        <div class="flex gap-2">
+            <a href="{% url 'edit_company_profile' %}" class="btn btn-outline"
+                style="color: white; border-color: white;">Edit Profile</a>
+            <a href="{% url 'create_internship' %}" class="btn btn-primary">Post New Internship</a>
+        </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">{{ total_internships }}</div>
+            <div class="stat-label">Active Internships</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ profile.domain }}</div>
+            <div class="stat-label">Domain</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{% if profile.verified %}✓{% else %}✗{% endif %}</div>
+            <div class="stat-label">Verified</div>
+        </div>
+    </div>
+
+    <!-- Posted Internships -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Your Internships</h3>
+        </div>
+
+        {% if internships %}
+        <div class="grid grid-2">
+            {% for internship in internships %}
+            <div class="card" style="margin: 0;">
+                <div class="flex-between mb-2">
+                    <h4 style="margin: 0;">{{ internship.title }}</h4>
+                    <span class="badge {% if internship.is_active %}badge-success{% else %}badge-danger{% endif %}">
+                        {% if internship.is_active %}Active{% else %}Inactive{% endif %}
+                    </span>
+                </div>
+                <p class="text-gray mb-2">Posted: {{ internship.posted_date|date:"M d, Y" }}</p>
+                <p class="mb-2">{{ internship.description|truncatewords:15 }}</p>
+                <div class="flex-between mb-2">
+                    <span class="badge">{{ internship.duration }}</span>
+                    <span class="badge badge-warning">{{ internship.get_applicant_count }} applicants</span>
+                </div>
+                <div class="flex gap-1">
+                    <a href="{% url 'internship_detail' internship.pk %}" class="btn btn-primary btn-sm">View</a>
+                    <a href="{% url 'view_applicants' internship.pk %}" class="btn btn-secondary btn-sm">Applicants</a>
+                    <a href="{% url 'create_task' internship.pk %}" class="btn btn-success btn-sm">Add Task</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-gray text-center">
+            No internships posted yet.
+            <a href="{% url 'create_internship' %}">Create your first internship</a>
+        </p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

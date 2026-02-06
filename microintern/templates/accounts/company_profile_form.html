@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}{% if edit %}Edit{% else %}Create{% endif %} Company Profile{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 800px;">
+    <div class="card">
+        <div class="card-header">
+            <h2>{% if edit %}Edit{% else %}Create{% endif %} Company Profile</h2>
+            <p class="text-gray">Tell us about your company</p>
+        </div>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label class="form-label">Company Name *</label>
+                {{ form.company_name }}
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Domain *</label>
+                {{ form.domain }}
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Description</label>
+                {{ form.description }}
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Website</label>
+                {{ form.website }}
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Location</label>
+                {{ form.location }}
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Company Logo</label>
+                {{ form.logo }}
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                {% if edit %}Update Profile{% else %}Create Profile{% endif %}
+            </button>
+        </form>
+    </div>
+</div>
+
+<style>
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 2px solid var(--light);
+        border-radius: 0.5rem;
+        font-size: 1rem;
+    }
+</style>
+{% endblock %}

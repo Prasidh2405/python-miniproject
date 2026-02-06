@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MicroIntern - Connect with Opportunities{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v={% now 'U' %}_fix">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{% url 'landing' %}" class="nav-brand">
+                <img src="{% static 'images/logo-icon.png' %}" alt="MicroIntern Logo">
+                <span class="hero-gradient-text" style="font-size:1.5rem; font-weight:800;">MicroIntern</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="{% url 'internship_list' %}" class="nav-link">Internships</a></li>
+                {% if user.is_authenticated %}
+                <li><a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a></li>
+                {% if user.role == 'student' %}
+                <li><a href="{% url 'task_list' %}" class="nav-link">Tasks</a></li>
+                <li><a href="{% url 'submission_list' %}" class="nav-link">Submissions</a></li>
+                <li><a href="{% url 'certificate_list' %}" class="nav-link">Certificates</a></li>
+                {% elif user.role == 'company' %}
+                <li><a href="{% url 'create_internship' %}" class="nav-link">Post Internship</a></li>
+                <li><a href="{% url 'submission_list' %}" class="nav-link">Submissions</a></li>
+                {% endif %}
+                <li><a href="{% url 'logout' %}" class="nav-link">Logout ({{ user.username }})</a></li>
+                {% else %}
+                <li><a href="{% url 'login' %}" class="nav-link">Login</a></li>
+                <li><a href="{% url 'register' %}" class="btn btn-primary btn-sm">Sign Up</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Messages -->
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+        <div class="message message-{{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 MicroIntern. Connecting Students with Opportunities.</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+
+</html>

@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Dashboard - MicroIntern{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="flex-between mb-4">
+        <h1 class="text-white">Welcome, {% if profile %}{{ profile.full_name }}{% else %}{{ user.username }}{% endif %}!
+            👋</h1>
+        {% if profile %}
+        <a href="{% url 'edit_student_profile' %}" class="btn btn-outline"
+            style="color: white; border-color: white;">Edit Profile</a>
+        {% else %}
+        <a href="{% url 'create_student_profile' %}" class="btn btn-primary">Create Profile</a>
+        {% endif %}
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-value">{{ profile.rating }}</div>
+            <div class="stat-label">Your Rating</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ total_submissions }}</div>
+            <div class="stat-label">Submissions</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ profile.skills|length }}</div>
+            <div class="stat-label">Skills</div>
+        </div>
+    </div>
+
+    <!-- Profile Overview -->
+    <div class="card mb-4">
+        <h3>Your Skills</h3>
+        <div class="flex gap-1" style="flex-wrap: wrap;">
+            {% for skill in profile.skills %}
+            <span class="badge">{{ skill }}</span>
+            {% empty %}
+            <p class="text-gray">No skills added yet</p>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Top Matched Internships -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h3 class="card-title">Top Matches for You</h3>
+        </div>
+
+        {% if internships %}
+        <div class="grid grid-2">
+            {% for internship in internships %}
+            <div class="card card-modern" style="margin: 0;">
+                <div class="card-header">
+                    <div>
+                        <h4 style="margin: 0;">{{ internship.title }}</h4>
+                        <p class="text-gray" style="margin: 0; font-size: 0.85rem; font-weight: 600;">{{
+                            internship.company.company_name }}</p>
+                    </div>
+                    <span class="badge badge-success">{{ internship.match_score }}%</span>
+                </div>
+
+                <div class="card-body">
+                    <div class="info-row" style="margin-bottom: 1rem;">
+                        <div class="info-item">
+                            <span class="info-label">Duration</span>
+                            <span class="badge badge-duration">{{ internship.duration }}</span>
+                        </div>
+                    </div>
+                    <p class="mb-3" style="font-size: 0.9rem;">{{ internship.description|truncatewords:15 }}</p>
+                </div>
+
+                <div class="card-footer">
+                    <div></div>
+                    <a href="{% url 'internship_detail' internship.pk %}" class="btn btn-primary btn-sm">View
+                        Details</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-gray">No internships available yet. Check back soon!</p>
+        {% endif %}
+
+        <div class="text-center mt-3">
+            <a href="{% url 'internship_list' %}" class="btn btn-secondary">Browse All Internships</a>
+        </div>
+    </div>
+
+    <!-- Recent Submissions -->
+    <div class="card">
+        <div class="card-header">
+            <h3 class="card-title">Recent Submissions</h3>
+        </div>
+
+        {% if submissions %}
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Task</th>
+                        <th>Submitted</th>
+                        <th>Status</th>
+                        <th>Score</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for submission in submissions %}
+                    <tr>
+                        <td>{{ submission.task.title }}</td>
+                        <td>{{ submission.submission_date|date:"M d, Y" }}</td>
+                        <td>
+                            <span
+                                class="badge badge-{% if submission.status == 'evaluated' %}success{% else %}warning{% endif %}">
+                                {{ submission.get_status_display }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if submission.score %}
+                            <span style="font-weight: 700; color: var(--primary);">{{ submission.score }}</span> / {{
+                            submission.task.max_score }}
+                            {% else %}
+                            <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p class="text-gray">No submissions yet</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Apply - {{ internship.title }}{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 700px;">
+    <div class="card">
+        <h2>Apply for {{ internship.title }}</h2>
+        <p class="text-gray mb-4">{{ internship.company.company_name }}</p>
+
+        <div class="mb-4" style="background: var(--light); padding: 1rem; border-radius: 0.5rem;">
+            <h4>Your Match Score</h4>
+            <span class="match-score" style="font-size: 1.5rem;">{{ match_score }}%</span>
+            <p class="mt-2 text-gray">This score is calculated based on how well your skills match the internship
+                requirements.</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="form-group">
+                <label class="form-label">Cover Letter (Optional)</label>
+                {{ form.cover_letter }}
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Application</button>
+        </form>
+    </div>
+</div>
+
+<style>
+    textarea {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 2px solid var(--light);
+        border-radius: 0.5rem;
+        font-size: 1rem;
+    }
+</style>
+{% endblock %}

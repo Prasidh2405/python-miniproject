@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Internships - MicroIntern{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="flex-between mb-4">
+        <h1 class="text-white">Browse Internships</h1>
+        {% if user.role == 'company' %}
+        <a href="{% url 'create_internship' %}" class="btn btn-primary">Post Internship</a>
+        {% endif %}
+    </div>
+
+    {% if internships %}
+    <div class="grid grid-2">
+        {% for internship in internships %}
+        <div class="card card-modern">
+            <div class="card-header">
+                <div>
+                    <h3 style="margin: 0;">{{ internship.title }}</h3>
+                    <p class="text-gray" style="margin: 0; font-weight: 600;">{{ internship.company.company_name }}</p>
+                </div>
+                {% if user.is_authenticated and user.role == 'student' and internship.match_score %}
+                <span class="badge badge-success">{{ internship.match_score }}% Match</span>
+                {% endif %}
+            </div>
+
+            <div class="card-body">
+                <div class="info-row">
+                    <div class="info-item">
+                        <span class="info-label">Duration</span>
+                        <span class="badge badge-duration">{{ internship.duration }}</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Stipend</span>
+                        {% if internship.is_paid %}
+                        <span class="badge badge-price">₹{{ internship.stipend }}</span>
+                        {% else %}
+                        <span class="badge">Unpaid</span>
+                        {% endif %}
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Posted</span>
+                        <span class="info-value">{{ internship.posted_date|timesince }} ago</span>
+                    </div>
+                </div>
+                <p class="mb-2" style="font-size: 0.95rem;">{{ internship.description|truncatewords:20 }}</p>
+            </div>
+
+            <div class="card-footer">
+                <div class="flex gap-1">
+                    {% for skill in internship.required_skills %}
+                    <span class="badge">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+                <a href="{% url 'internship_detail' internship.pk %}" class="btn btn-primary btn-sm">View Details</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card text-center">
+        <h3>No internships available</h3>
+        <p class="text-gray">Check back soon for new opportunities!</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

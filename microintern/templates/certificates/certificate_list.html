@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Certificates - MicroIntern{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1 class="text-white mb-4">Your Certificates 🏆</h1>
+
+    {% if certificates %}
+    <div class="grid grid-2">
+        {% for certificate in certificates %}
+        <div class="card">
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+                <div style="font-size: 4rem;">🏆</div>
+                <h3>Certificate of Completion</h3>
+            </div>
+
+            <p><strong>Internship:</strong> {{ certificate.internship.title }}</p>
+            <p><strong>Company:</strong> {{ certificate.internship.company.company_name }}</p>
+            <p><strong>Completion Score:</strong> {{ certificate.completion_score }}%</p>
+            <p><strong>Issued:</strong> {{ certificate.issue_date|date:"M d, Y" }}</p>
+            <p><strong>Certificate ID:</strong> <code>{{ certificate.certificate_id }}</code></p>
+
+            <div class="flex gap-2 mt-3">
+                <a href="{% url 'certificate_detail' certificate.pk %}" class="btn btn-primary btn-sm">View</a>
+                <a href="{% url 'download_certificate' certificate.pk %}" class="btn btn-success btn-sm">Download
+                    PDF</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="card text-center">
+        <div style="font-size: 4rem; margin-bottom: 1rem;">📜</div>
+        <h3>No Certificates Yet</h3>
+        <p class="text-gray">Complete internships to earn certificates!</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

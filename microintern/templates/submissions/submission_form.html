@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Submit Task - MicroIntern{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 700px;">
+    <div class="card">
+        <h2>Submit: {{ task.title }}</h2>
+        <p class="text-gray mb-4">{{ task.internship.title }}</p>
+
+        <div class="mb-4" style="background: var(--light); padding: 1rem; border-radius: 0.5rem;">
+            <p><strong>Deadline:</strong> {{ task.deadline|date:"M d, Y H:i" }}</p>
+            <p><strong>Max Score:</strong> {{ task.max_score }}</p>
+        </div>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                <label class="form-label">Upload File *</label>
+                {{ form.file }}
+                <small class="text-gray">Accepted formats: PDF, DOC, DOCX, ZIP, PNG, JPG</small>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                {% if submission %}Update Submission{% else %}Submit Task{% endif %}
+            </button>
+        </form>
+    </div>
+</div>
+
+<style>
+    input[type="file"] {
+        width: 100%;
+        padding: 0.75rem;
+        border: 2px dashed var(--primary);
+        border-radius: 0.5rem;
+        cursor: pointer;
+    }
+</style>
+{% endblock %}

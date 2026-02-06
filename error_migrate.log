@@ -1,0 +1,219 @@
+﻿.\venv\Scripts\python
+.exe : Traceback 
+(most recent call 
+last):
+At line:1 char:1
++ .\venv\Scripts\pyth
+on.exe microintern\ma
+nage.py migrate 2>&1 
+| Out-Fi ...
++ ~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo   
+           : NotSpe  
+  cified: (Traceba   
+ ck (most recent     
+call last)::Stri    
+ng) [], RemoteEx    
+ception
+    + FullyQualified 
+   ErrorId : Native  
+  CommandError
+ 
+  File 
+"C:\Users\Prasidh She
+tty\OneDrive\Desktop\
+py sem4\microintern\m
+anage.py", line 22, 
+in <module>
+    main()
+    ~~~~^^
+  File 
+"C:\Users\Prasidh She
+tty\OneDrive\Desktop\
+py sem4\microintern\m
+anage.py", line 18, 
+in main
+    execute_from_comm
+and_line(sys.argv)
+    ~~~~~~~~~~~~~~~~~
+~~~~~~~~^^^^^^^^^^
+  File 
+"C:\Users\Prasidh She
+tty\OneDrive\Desktop\
+py sem4\venv\Lib\site
+-packages\django\core
+\management\__init__.
+py", line 443, in exe
+cute_from_command_lin
+e
+    utility.execute()
+    ~~~~~~~~~~~~~~~^^
+  File 
+"C:\Users\Prasidh She
+tty\OneDrive\Desktop\
+py sem4\venv\Lib\site
+-packages\django\core
+\management\__init__.
+py", line 437, in 
+execute
+    self.fetch_comman
+d(subcommand).run_fro
+m_argv(self.argv)
+    ~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~
+~~~~~~^^^^^^^^^^^
+  File 
+"C:\Users\Prasidh She
+tty\OneDrive\Desktop\
+py sem4\venv\Lib\site
+-packages\django\core
+\management\base.py",
+ line 420, in 
+run_from_argv
+    
+self.execute(*args, 
+**cmd_options)
+    ~~~~~~~~~~~~^^^^^
+^^^^^^^^^^^^^^^^^
+  File 
+"C:\Users\Prasidh She
+tty\OneDrive\Desktop\
+py sem4\venv\Lib\site
+-packages\django\core
+\management\base.py",
+ line 461, in execute
+    self.check(**chec
+k_kwargs)
+    ~~~~~~~~~~^^^^^^^
+^^^^^^^^^
+  File 
+"C:\Users\Prasidh She
+tty\OneDrive\Desktop\
+py sem4\venv\Lib\site
+-packages\django\core
+\management\base.py",
+ line 496, in check
+    all_issues = 
+checks.run_checks(
+        app_configs=a
+pp_configs,
+    ...<2 lines>...
+        
+databases=databases,
+    )
+  File 
+"C:\Users\Prasidh She
+tty\OneDrive\Desktop\
+py sem4\venv\Lib\site
+-packages\django\core
+\checks\registry.py",
+ line 89, in 
+run_checks
+    new_errors = chec
+k(app_configs=app_con
+figs, 
+databases=databases)
+  File 
+"C:\Users\Prasidh She
+tty\OneDrive\Desktop\
+py sem4\venv\Lib\site
+-packages\django\core
+\checks\urls.py", 
+line 136, in check_cu
+stom_error_handlers
+    handler = resolve
+r.resolve_error_handl
+er(status_code)
+  File 
+"C:\Users\Prasidh She
+tty\OneDrive\Desktop\
+py sem4\venv\Lib\site
+-packages\django\urls
+\resolvers.py", line 
+743, in 
+resolve_error_handler
+    callback = getatt
+r(self.urlconf_module
+, "handler%s" % 
+view_type, None)
+                     
+  ^^^^^^^^^^^^^^^^^^^
+  File 
+"C:\Users\Prasidh She
+tty\OneDrive\Desktop\
+py sem4\venv\Lib\site
+-packages\django\util
+s\functional.py", 
+line 47, in __get__
+    res = instance.__
+dict__[self.name] = 
+self.func(instance)
+                     
+                    
+~~~~~~~~~^^^^^^^^^^
+  File 
+"C:\Users\Prasidh She
+tty\OneDrive\Desktop\
+py sem4\venv\Lib\site
+-packages\django\urls
+\resolvers.py", line 
+722, in 
+urlconf_module
+    return import_mod
+ule(self.urlconf_name
+)
+  File 
+"C:\Users\Prasidh She
+tty\AppData\Local\Pro
+grams\Python\Python31
+3\Lib\importlib\__ini
+t__.py", line 88, in 
+import_module
+    return _bootstrap
+._gcd_import(name[lev
+el:], package, level)
+           ~~~~~~~~~~
+~~~~~~~~~~~~^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen impor
+tlib._bootstrap>", 
+line 1387, in 
+_gcd_import
+  File "<frozen impor
+tlib._bootstrap>", 
+line 1360, in 
+_find_and_load
+  File "<frozen impor
+tlib._bootstrap>", 
+line 1331, in _find_a
+nd_load_unlocked
+  File "<frozen impor
+tlib._bootstrap>", 
+line 935, in 
+_load_unlocked
+  File "<frozen impor
+tlib._bootstrap_exter
+nal>", line 1026, in 
+exec_module
+  File "<frozen impor
+tlib._bootstrap>", 
+line 488, in _call_wi
+th_frames_removed
+  File 
+"C:\Users\Prasidh She
+tty\OneDrive\Desktop\
+py sem4\microintern\m
+icrointern\urls.py", 
+line 12, in <module>
+    path('', accounts
+_views.landing, 
+name='landing'),
+             ^^^^^^^^
+^^^^^^^^^^^^^^
+AttributeError: 
+module 
+'accounts.views' has 
+no attribute 
+'landing'
